@@ -7,7 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower);
 
+builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<IOrderTransformer, OrderTransformer>();
+builder.Services.AddHttpClient<ISalesRepService, SalesRepService>();
 
 var app = builder.Build();
 

@@ -27,6 +27,7 @@ public class Header
 {
     public Field OrderNumber { get; set; } = new();
     public Field AccountId { get; set; } = new();
+    public Field SalesRep { get; set; } = new();
 }
 
 public class Field
